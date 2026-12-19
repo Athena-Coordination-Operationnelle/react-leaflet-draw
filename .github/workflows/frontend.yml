@@ -10,11 +10,7 @@ on:
       - 'src/**'
       - 'package.json'
       - 'package-lock.json'
-      - 'vite.config.ts'
-      - 'vitest.config.ts'
-      - 'tsconfig*.json'
-      - '.oxfmtrc.json'
-      - '.oxlintrc.json'
+      - 'webpack.config.js'
       - '.nvmrc'
       - '.github/workflows/frontend.yml'
 
