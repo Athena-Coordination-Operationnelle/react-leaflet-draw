@@ -1,4 +1,4 @@
-import 'leaflet-draw'
+import 'leaflet-draw';
 import { PropTypes } from 'prop-types';
 import isEqual from 'fast-deep-equal';
 import React, { useRef } from 'react';
@@ -26,12 +26,12 @@ function EditControl(props) {
   const drawRef = useRef();
   const propsRef = useRef(props);
 
-  const onDrawCreate = (e) => {
+  function onDrawCreate(e) {
     const { onCreated } = props;
     const container = context.layerContainer || context.map;
     container.addLayer(e.layer);
     onCreated && onCreated(e);
-  };
+  }
 
   React.useEffect(() => {
     const { map } = context;
@@ -81,9 +81,9 @@ function EditControl(props) {
       drawRef.current.remove(map);
     };
   }, [
-    props.draw, 
-    props.edit, 
-    props.position, 
+    props.draw,
+    props.edit,
+    props.position,
     props.onCreated,
     props.onDeleted,
     props.onEdited
