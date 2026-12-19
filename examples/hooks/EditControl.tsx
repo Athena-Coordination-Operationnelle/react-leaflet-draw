@@ -32,7 +32,7 @@ export default function EditControlFC({ geojson, setGeojson }: Props) {
     }
   }, [geojson]);
 
-  const handleChange = () => {
+  function handleChange() {
     const geo = ref.current?.toGeoJSON();
     console.log(geo);
     if (geo?.type === 'FeatureCollection') {
