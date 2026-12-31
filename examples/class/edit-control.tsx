@@ -13,7 +13,6 @@ import EditControl from '../../src/EditControl'
 
 // work around broken icons when using webpack, see https://github.com/PaulLeCam/react-leaflet/issues/255
 
-delete Icon.Default.prototype._getIconUrl
 Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0/images/marker-icon.png',
   iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0/images/marker-icon.png',
@@ -22,7 +21,7 @@ Icon.Default.mergeOptions({
 
 // data taken from the example in https://github.com/PaulLeCam/react-leaflet/issues/176
 
-const getGeoJson = (): GeoJsonObject => {
+const getGeoJson = () => {
   return {
     type: 'FeatureCollection',
     features: [
@@ -166,7 +165,7 @@ const EditControlExample = ({ onChange }: EditControlExampleType) => {
         ref={(reactFGref) => {
           // populate the leaflet FeatureGroup with the geoJson layers
 
-          let leafletGeoJSON = new GeoJSON(getGeoJson())
+          let leafletGeoJSON = new GeoJSON(getGeoJson() as GeoJsonObject)
           let leafletFG = reactFGref
 
           leafletGeoJSON.eachLayer((layer) => {

@@ -49,9 +49,9 @@ export default function EditControlFC({ geojson, setGeojson }: Props) {
         onDeleted={handleChange}
         draw={{
           rectangle: false,
-          circle: true,
-          polyline: true,
-          polygon: true,
+          circle: {},
+          polyline: {},
+          polygon: {},
           marker: false,
           circlemarker: false,
         }}

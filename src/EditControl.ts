@@ -1,7 +1,13 @@
 import 'leaflet-draw'
 import { useLeafletContext, type LeafletContextInterface } from '@react-leaflet/core'
 import isEqual from 'fast-deep-equal'
-import { DrawOptions, ControlPosition, DrawEvents } from 'leaflet'
+import {
+  DrawOptions,
+  ControlPosition,
+  DrawEvents,
+  FeatureGroup,
+  LeafletEventHandlerFn,
+} from 'leaflet'
 import leaflet, { Control } from 'leaflet'
 import { useRef, useEffect } from 'react'
 
@@ -40,12 +46,12 @@ interface EditControlProps extends EventHandlersType {
   onMounted?: Function
   edit?: Omit<Control.EditOptions, 'featureGroup'>
   draw: {
-    polyline?: DrawOptions.PolylineOptions | boolean
-    polygon?: DrawOptions.PolygonOptions | boolean
-    rectangle?: DrawOptions.RectangleOptions | boolean
-    circle?: DrawOptions.CircleOptions | boolean
-    marker?: DrawOptions.MarkerOptions | boolean
-    circlemarker?: DrawOptions.CircleOptions | boolean
+    polyline?: DrawOptions.PolylineOptions | false
+    polygon?: DrawOptions.PolygonOptions | false
+    rectangle?: DrawOptions.RectangleOptions | false
+    circle?: DrawOptions.CircleOptions | false
+    marker?: DrawOptions.MarkerOptions | false
+    circlemarker?: DrawOptions.CircleOptions | false
   }
 
   position: ControlPosition
@@ -69,22 +75,22 @@ const EditControl = (props: EditControlProps) => {
 
     for (const [eventKey, eventValue] of Object.entries(eventHandlers)) {
       const key = eventKey as keyof EventHandlersType
-      const eventFn = props[key]
+      const eventFn = props[key] as LeafletEventHandlerFn
       if (eventFn) {
         map.on(eventValue, eventFn)
       }
     }
-    map.on(leaflet.Draw.Event.CREATED, onDrawCreate)
+    map.on(leaflet.Draw.Event.CREATED, onDrawCreate as LeafletEventHandlerFn)
     drawRef.current = createDrawElement(props, context)
     map.addControl(drawRef.current)
     props.onMounted && props.onMounted(drawRef.current)
 
     return () => {
-      map.off(leaflet.Draw.Event.CREATED, onDrawCreate)
+      map.off(leaflet.Draw.Event.CREATED, onDrawCreate as LeafletEventHandlerFn)
 
       for (const [eventKey, eventValue] of Object.entries(eventHandlers)) {
         const key = eventKey as keyof EventHandlersType
-        const eventFn = props[key]
+        const eventFn = props[key] as LeafletEventHandlerFn
         if (eventFn) {
           map.off(eventValue, eventFn)
         }
@@ -123,10 +129,10 @@ const createDrawElement = (
   { draw, edit, position }: EditControlProps,
   { layerContainer }: LeafletContextInterface
 ) => {
-  const options: DrawConstructorOptions = {
+  const options: Control.DrawConstructorOptions = {
     edit: {
       ...edit,
-      featureGroup: layerContainer,
+      featureGroup: layerContainer as FeatureGroup,
     },
   }
 
