@@ -1,5 +1,5 @@
-import webpack from 'webpack'
 import LodashModuleReplacementPlugin from 'lodash-webpack-plugin'
+import webpack from 'webpack'
 
 module.exports = {
   mode: 'development',

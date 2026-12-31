@@ -1,5 +1,5 @@
-import TerserPlugin from 'terser-webpack-plugin'
 import LodashModuleReplacementPlugin from 'lodash-webpack-plugin'
+import TerserPlugin from 'terser-webpack-plugin'
 
 module.exports = {
   mode: 'production',
