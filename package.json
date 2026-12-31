@@ -37,6 +37,7 @@
     "postversion": "git push && git push --tags",
     "example:class": "webpack-dev-server --config examples/class/webpack.config.ts",
     "example:hooks": "cd ./examples/hooks && vite",
+    "example:hooks:build": "cd ./examples/hooks && vite build",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "npx oxlint ./src",

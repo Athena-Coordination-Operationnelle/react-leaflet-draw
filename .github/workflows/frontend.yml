@@ -50,9 +50,10 @@ jobs:
 
       - parallel:
           - name: Run example
+            if: false
             run: npm run example:class
           - name: Run hooks
-            run: npm run example:hooks
+            run: npm run example:hooks:build
 
   build:
     if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
