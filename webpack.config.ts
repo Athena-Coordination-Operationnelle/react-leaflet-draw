@@ -1,6 +1,5 @@
-/* eslint-disable */
-const TerserPlugin = require('terser-webpack-plugin')
-const LodashModuleReplacementPlugin = require('lodash-webpack-plugin')
+import TerserPlugin from 'terser-webpack-plugin'
+import LodashModuleReplacementPlugin from 'lodash-webpack-plugin'
 
 module.exports = {
   mode: 'production',

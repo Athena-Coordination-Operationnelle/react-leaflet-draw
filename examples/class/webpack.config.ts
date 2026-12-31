@@ -1,6 +1,5 @@
-/* eslint-disable */
-const webpack = require('webpack')
-const LodashModuleReplacementPlugin = require('lodash-webpack-plugin')
+import webpack from 'webpack'
+import LodashModuleReplacementPlugin from 'lodash-webpack-plugin'
 
 module.exports = {
   mode: 'development',
